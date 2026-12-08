@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinky Glow Cosmetics - Mỹ Phẩm Chính Hãng Dễ Thương</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Nunito cho nét chữ mềm mại, dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'Nunito', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        pinky: {
+                            50: '#fff5f7',
+                            100: '#ffe3ec',
+                            200: '#ffc2d4',
+                            300: '#ff9ebb',
+                            400: '#ff7096',
+                            500: '#ff477e',
+                            600: '#e01e5a',
+                            700: '#b91346',
+                            cream: '#fff9fb'
+                        }
+                    },
+                    boxShadow: {
+                        'cute': '0 10px 25px -5px rgba(255, 112, 150, 0.2), 0 8px 10px -6px rgba(255, 112, 150, 0.1)',
+                        'card': '0 4px 20px rgba(255, 158, 187, 0.18)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn dễ thương */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff9ebb;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff7096;
+        }
+
+        /* Hiệu ứng chuyển động mượt mà */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pop-in {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Ẩn mũi tên tăng giảm mặc định của input number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-pinky-cream text-gray-700 font-sans antialiased selection:bg-pinky-200 selection:text-pinky-700">
+
+    <!-- ==================== HỆ THỐNG THÔNG BÁO TOAST ==================== -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ==================== 1. CỔNG ĐĂNG NHẬP / ĐĂNG KÝ (AUTH GATE) ==================== -->
+    <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-pinky-100 via-pinky-50 to-pinky-200 relative overflow-hidden">
+        <!-- Họa tiết trang trí nền -->
+        <div class="absolute top-10 left-10 text-pinky-300 text-6xl opacity-40 animate-bounce"><i class="fa-solid fa-heart"></i></div>
+        <div class="absolute bottom-12 right-12 text-pinky-300 text-7xl opacity-40 animate-pulse"><i class="fa-solid fa-sparkles"></i>✨</div>
+        <div class="absolute top-1/4 right-1/4 text-pinky-200 text-5xl opacity-50"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-cute border-2 border-pinky-200 p-6 sm:p-8 relative z-10 pop-in">
+            <!-- Logo Auth -->
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-pinky-400 to-pinky-300 text-white text-3xl shadow-md mb-3">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-pinky-600 tracking-tight">Pinky Glow</h1>
+                <p class="text-xs sm:text-sm text-pinky-400 font-semibold mt-1">🌸 Thế giới mỹ phẩm ngọt ngào dành riêng cho bạn 🌸</p>
+            </div>
+
+            <!-- Tabs chuyển đổi Đăng nhập / Đăng ký -->
+            <div class="grid grid-cols-2 bg-pinky-100 p-1.5 rounded-2xl mb-6">
+                <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-pinky-600 shadow-sm">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Đăng Nhập
+                </button>
+                <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl font-bold text-sm transition-all text-pinky-500 hover:text-pinky-600">
+                    <i class="fa-solid fa-user-plus mr-1.5"></i>Đăng Ký
+                </button>
+            </div>
+
+            <!-- Form Đăng Nhập -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1.5">Tên đăng nhập <span class="text-pinky-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pinky-400"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" id="login-username" required placeholder="Nhập tên đăng nhập của bạn..." class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 transition-colors text-sm font-semibold">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1.5">Mật khẩu <span class="text-pinky-500">*</span></label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-pinky-400"><i class="fa-solid fa-lock"></i></span>
+                    <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 transition-colors text-sm font-semibold">
+                </div>
+            </div>
+
+            <div id="login-error" class="hidden text-xs font-bold text-red-500 bg-red-50 border border-red-200 p-3 rounded-xl"></div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 hover:from-pinky-600 hover:to-pinky-500 text-white font-bold shadow-md hover:shadow-lg transform active:scale-98 transition-all cursor-pointer">
+                Vào Cửa Hàng Ngay ✨
+            </button>
+
+            <!-- Danh sách tài khoản đã đăng ký lưu trong máy -->
+            <div id="saved-accounts-box" class="hidden pt-2 border-t border-pinky-100">
+                <p class="text-[11px] font-bold text-gray-500 mb-1.5 text-center">✨ Tài khoản đã đăng ký trên thiết bị (bấm để chọn nhanh):</p>
+                <div id="saved-accounts-list" class="flex flex-wrap justify-center gap-1.5"></div>
+            </div>
+
+            <div class="pt-1 text-center">
+                <button type="button" onclick="quickDemoLogin()" class="text-xs font-bold text-pinky-500 hover:text-pinky-700 underline decoration-pinky-300 underline-offset-4 cursor-pointer">
+                    🎀 Dùng tài khoản Demo nhanh (bé_dâu_tây)
+                </button>
+            </div>
+        </form>
+
+            <!-- Form Đăng Ký -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Tên đăng nhập <span class="text-pinky-500">*</span></label>
+                    <input type="text" id="reg-username" required minlength="3" placeholder="Ví dụ: congchua_hong" class="w-full px-4 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Mật khẩu <span class="text-pinky-500">*</span></label>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="Ít nhất 4 ký tự" class="w-full px-4 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Nhập lại mật khẩu <span class="text-pinky-500">*</span></label>
+                        <input type="password" id="reg-confirm-password" required placeholder="Nhập lại mật khẩu" class="w-full px-4 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 text-sm font-semibold">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Giới tính <span class="text-pinky-500">*</span></label>
+                        <select id="reg-gender" required class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 text-sm font-semibold">
+                            <option value="Nữ">👩 Nữ</option>
+                            <option value="Nam">👨 Nam</option>
+                            <option value="Khác">🌈 Khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Ngày tháng năm sinh <span class="text-pinky-500">*</span></label>
+                        <input type="date" id="reg-dob" required class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none bg-pinky-50/40 text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div id="reg-error" class="hidden text-xs font-bold text-red-500 bg-red-50 border border-red-200 p-2.5 rounded-xl"></div>
+
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 hover:from-pinky-600 hover:to-pinky-500 text-white font-bold shadow-md hover:shadow-lg transition-all cursor-pointer mt-2">
+                    Hoàn Tất Đăng Ký 💖
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 2. GIAO DIỆN CHÍNH CỦA CỬA HÀNG (MAIN APP) ==================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+        
+        <!-- TOP BAR: Tên shop & Xin chào người dùng + Đăng xuất -->
+        <div class="bg-gradient-to-r from-pinky-500 via-pinky-400 to-pinky-500 text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
+                <div class="font-bold tracking-wide text-center sm:text-left">
+                    ✨ PINKY GLOW COSMETICS - Nâng niu làn da phái đẹp ✨
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="bg-white/20 px-3 py-0.5 rounded-full font-semibold">
+                        Xin chào, <strong id="user-greeting-name" class="underline decoration-pinky-100">Khách yêu</strong> 💕
+                    </span>
+                    <button onclick="handleLogout()" class="bg-white text-pinky-600 hover:bg-pinky-50 px-3 py-0.5 rounded-full font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center gap-1">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN HEADER CỐ ĐỊNH -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-pinky-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20">
+                    
+                    <!-- Góc trái: Logo thương hiệu -->
+                    <div onclick="navigateTo('home')" class="flex items-center gap-2.5 cursor-pointer group">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-pinky-500 to-pinky-300 flex items-center justify-center text-white text-xl sm:text-2xl shadow-md group-hover:rotate-6 transition-transform">
+                            <i class="fa-solid fa-wand-sparkles"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-pinky-600 to-pinky-400 bg-clip-text text-transparent block leading-none">Pinky Glow</span>
+                            <span class="text-[10px] font-bold text-pinky-400 tracking-widest uppercase">Cosmetics</span>
+                        </div>
+                    </div>
+
+                    <!-- Chính giữa: Thanh Menu điều hướng (Desktop) -->
+                    <nav class="hidden md:flex items-center gap-1.5 lg:gap-3">
+                        <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-2xl font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-house mr-1.5"></i>Trang chủ
+                        </button>
+                        <button onclick="navigateTo('products')" data-nav="products" class="nav-link px-3.5 py-2 rounded-2xl font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-bag-shopping mr-1.5"></i>Sản phẩm
+                        </button>
+                        <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-2 rounded-2xl font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-heart mr-1.5"></i>Giới thiệu
+                        </button>
+                        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3.5 py-2 rounded-2xl font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-envelope-open-text mr-1.5"></i>Liên hệ
+                        </button>
+                        <button onclick="navigateTo('checkout')" data-nav="checkout" class="nav-link px-3.5 py-2 rounded-2xl font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-credit-card mr-1.5"></i>Thanh toán
+                        </button>
+                    </nav>
+
+                    <!-- Góc phải: Biểu tượng Giỏ hàng & Menu Mobile -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="openCartDrawer()" class="relative p-3 rounded-2xl bg-pinky-50 hover:bg-pinky-100 text-pinky-600 border border-pinky-200 transition-all cursor-pointer group">
+                            <i class="fa-solid fa-basket-shopping text-lg sm:text-xl group-hover:scale-110 transition-transform"></i>
+                            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-pinky-600 text-white text-xs font-extrabold w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shadow-md border-2 border-white">0</span>
+                        </button>
+
+                        <!-- Nút mở menu trên điện thoại -->
+                        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-2xl bg-pinky-50 text-pinky-600 border border-pinky-200">
+                            <i class="fa-solid fa-bars text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Mobile Dropdown -->
+                <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-pinky-100 flex flex-col gap-1.5">
+                    <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-link w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-house mr-2"></i>Trang chủ
+                    </button>
+                    <button onclick="navigateTo('products'); toggleMobileMenu()" data-nav="products" class="nav-link w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-bag-shopping mr-2"></i>Sản phẩm
+                    </button>
+                    <button onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="nav-link w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-heart mr-2"></i>Giới thiệu
+                    </button>
+                    <button onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="nav-link w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-envelope-open-text mr-2"></i>Liên hệ
+                    </button>
+                    <button onclick="navigateTo('checkout'); toggleMobileMenu()" data-nav="checkout" class="nav-link w-full text-left px-4 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-credit-card mr-2"></i>Thanh toán
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- KHU VỰC NỘI DUNG CHÍNH (SPA VIEWS) -->
+        <main class="flex-grow">
+
+            <!-- ========== TRANG 1: TRANG CHỦ ========== -->
+            <section id="view-home" class="page-view fade-in space-y-12 pb-8">
+                <!-- Slideshow & Best Seller / Sale -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-cute border-4 border-white bg-pinky-100 h-[280px] sm:h-[400px] md:h-[460px] group">
+                        <div id="slider-track" class="w-full h-full relative"></div>
+                        <button onclick="prevSlide()" aria-label="Slide trước" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-pinky-600 shadow-lg flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 cursor-pointer z-20">
+                            <i class="fa-solid fa-chevron-left text-base sm:text-lg"></i>
+                        </button>
+                        <button onclick="nextSlide()" aria-label="Slide tiếp theo" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-pinky-600 shadow-lg flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 cursor-pointer z-20">
+                            <i class="fa-solid fa-chevron-right text-base sm:text-lg"></i>
+                        </button>
+                        <div id="slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20 bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                        <div>
+                            <span class="inline-block bg-pinky-100 text-pinky-600 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">🔥 HOT TREND 2026</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800">Sản Phẩm Best Seller</h2>
+                        </div>
+                        <button onclick="navigateTo('products')" class="text-sm font-bold text-pinky-600 hover:text-pinky-700 flex items-center gap-1 self-start sm:self-auto cursor-pointer">
+                            Xem tất cả sản phẩm <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="home-bestseller-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-gradient-to-r from-pinky-100/90 via-pinky-50 to-pinky-100/90 rounded-3xl p-6 sm:p-8 border-2 border-pinky-200/70 shadow-card">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                            <div>
+                                <span class="inline-block bg-rose-500 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-1.5 animate-pulse">⚡ FLASH SALE NGỌT NGÀO</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-pinky-700">Sản Phẩm Đang Giảm Giá</h2>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-pinky-500">Ưu đãi lên đến 30% - Số lượng có hạn!</p>
+                        </div>
+                        <div id="home-sale-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TRANG 2: TRANG SẢN PHẨM ========== -->
+            <section id="view-products" class="page-view hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="bg-gradient-to-r from-pinky-200 via-pinky-100 to-pinky-200 rounded-3xl p-6 sm:p-8 mb-8 text-center border-2 border-white shadow-card">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-pinky-700 mb-2">✨ Bộ Sưu Tập Mỹ Phẩm Pinky Glow ✨</h1>
+                    <p class="text-sm text-pinky-600 font-semibold max-w-2xl mx-auto">Chọn lọc những dòng mỹ phẩm lành tính, thiết kế xinh xắn giúp nàng tỏa sáng rạng ngời mỗi ngày.</p>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-card border border-pinky-100 mb-6 flex flex-col lg:flex-row gap-4 items-center justify-between">
+                    <div class="relative w-full lg:w-96">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-pinky-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="product-search-input" oninput="applyProductFilters()" placeholder="Tìm kiếm son, kem dưỡng, phấn má..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-gray-500 whitespace-nowrap"><i class="fa-solid fa-tags text-pinky-400 mr-1"></i>Mức giá:</label>
+                            <select id="price-range-filter" onchange="applyProductFilters()" class="px-3.5 py-2 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-xs sm:text-sm font-bold text-gray-700 bg-white cursor-pointer">
+                                <option value="all">Tất cả mức giá</option>
+                                <option value="under200">Dưới 200.000đ</option>
+                                <option value="200to500">200.000đ - 500.000đ</option>
+                                <option value="over500">Trên 500.000đ</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-gray-500 whitespace-nowrap"><i class="fa-solid fa-arrow-down-wide-short text-pinky-400 mr-1"></i>Sắp xếp:</label>
+                            <select id="price-sort-filter" onchange="applyProductFilters()" class="px-3.5 py-2 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-xs sm:text-sm font-bold text-gray-700 bg-white cursor-pointer">
+                                <option value="default">Mặc định</option>
+                                <option value="asc">Giá: Thấp đến Cao</option>
+                                <option value="desc">Giá: Cao đến Thấp</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="category-tabs" class="flex flex-wrap items-center gap-2.5 mb-8"></div>
+                <div class="mb-4 flex items-center justify-between">
+                    <p id="product-count-label" class="text-sm font-bold text-pinky-600"></p>
+                </div>
+                <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                <div id="no-products-found" class="hidden text-center py-16 bg-white rounded-3xl border border-pinky-100 shadow-card">
+                    <div class="text-5xl mb-3">🥺</div>
+                    <h3 class="text-lg font-extrabold text-gray-700">Hic, không tìm thấy sản phẩm phù hợp rồi!</h3>
+                    <p class="text-sm text-gray-500 mt-1 mb-4">Nàng thử đổi từ khóa hoặc chọn danh mục khác xem sao nhé.</p>
+                    <button onclick="resetProductFilters()" class="px-5 py-2.5 rounded-2xl bg-pinky-500 text-white font-bold text-sm hover:bg-pinky-600 transition-colors cursor-pointer">Xem lại tất cả sản phẩm</button>
+                </div>
+            </section>
+
+            <!-- ========== TRANG 3: TRANG GIỚI THIỆU ========== -->
+            <section id="view-about" class="page-view hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card border-2 border-pinky-100 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <span class="inline-block bg-pinky-100 text-pinky-600 text-xs font-extrabold px-3.5 py-1 rounded-full">🌸 CÂU CHUYỆN THƯƠNG HIỆU</span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-gray-800 leading-tight">Chào mừng nàng đến với <span class="text-pinky-500">Pinky Glow Cosmetics</span></h1>
+                        <p class="text-sm sm:text-base text-gray-600 leading-relaxed">Được thành lập với tình yêu dành cho cái đẹp và sự dịu dàng, <strong>Pinky Glow Cosmetics</strong> không chỉ là một cửa hàng mỹ phẩm mà còn là góc nhỏ ngọt ngào giúp mỗi cô gái tự tin tỏa sáng theo cách riêng của mình.</p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="navigateTo('products')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">Khám Phá Sản Phẩm Ngay 🛍️</button>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Pinky Glow" class="w-full h-72 sm:h-96 object-cover rounded-3xl shadow-cute border-4 border-pinky-100">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-xs font-extrabold text-pinky-500 uppercase tracking-wider">✨ Dòng Sản Phẩm Chủ Đạo</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800 mt-1">Những "Bảo Bối" Làm Đẹp Tại Shop</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card text-center">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-2xl mb-4">💄</div>
+                            <h3 class="font-extrabold text-gray-800 mb-2">Son Môi Hàn Quốc</h3>
+                            <p class="text-xs text-gray-500 leading-relaxed">Bộ sưu tập son tint bóng, son kem lì mịn môi với bảng màu hồng đào cực tôn da.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card text-center">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-2xl mb-4">🧴</div>
+                            <h3 class="font-extrabold text-gray-800 mb-2">Chăm Sóc Da</h3>
+                            <p class="text-xs text-gray-500 leading-relaxed">Serum cấp ẩm, kem dưỡng trắng mịn chiết xuất hoa anh đào và rau má dịu nhẹ.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card text-center">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-2xl mb-4">🌸</div>
+                            <h3 class="font-extrabold text-gray-800 mb-2">Trang Điểm Tự Nhiên</h3>
+                            <p class="text-xs text-gray-500 leading-relaxed">Cushion che phủ mỏng nhẹ, phấn má hồng kem cho đôi gò má ửng hồng chuẩn nàng thơ.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card text-center">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-2xl mb-4">🎀</div>
+                            <h3 class="font-extrabold text-gray-800 mb-2">Nước Hoa & Body Mist</h3>
+                            <p class="text-xs text-gray-500 leading-relaxed">Hương thơm ngọt ngào của trái cây, kẹo bông và hoa cỏ lưu hương suốt cả ngày.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="inline-block bg-pinky-100 text-pinky-600 text-xs font-extrabold px-3 py-1 rounded-full mb-2">💬 ĐÁNH GIÁ THỰC TẾ</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800">Khách Hàng Nói Gì Về Pinky Glow?</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex flex-col justify-between">
+                            <p class="text-sm text-gray-600 italic leading-relaxed mb-4">"Mình đặt cây son kem lì Pinky Velvet ở shop mà ưng xỉu luôn! Đóng gói hộp màu hồng thơm phức, còn được tặng thêm mặt nạ giấy."</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-pinky-50">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Minh Anh" class="w-11 h-11 rounded-full object-cover border-2 border-pinky-300">
+                                <div><h4 class="font-extrabold text-sm text-gray-800">Nguyễn Minh Anh</h4><p class="text-xs text-pinky-500 font-semibold">Đã mua: Son Kem Lì</p></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex flex-col justify-between">
+                            <p class="text-sm text-gray-600 italic leading-relaxed mb-4">"Da mình thuộc loại nhạy cảm mà dùng Serum Hoa Anh Đào của shop trộm vía hợp cực kỳ, da căng bóng và đều màu hẳn."</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-pinky-50">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Thảo Vy" class="w-11 h-11 rounded-full object-cover border-2 border-pinky-300">
+                                <div><h4 class="font-extrabold text-sm text-gray-800">Trần Thảo Vy</h4><p class="text-xs text-pinky-500 font-semibold">Đã mua: Serum Sakura</p></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex flex-col justify-between">
+                            <p class="text-sm text-gray-600 italic leading-relaxed mb-4">"Giao hàng siêu nhanh, phấn má hồng kem Peach Blush tán lên tự nhiên như gái Hàn, mình đã giới thiệu cho cả hội bạn thân."</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-pinky-50">
+                                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80" alt="Khánh Linh" class="w-11 h-11 rounded-full object-cover border-2 border-pinky-300">
+                                <div><h4 class="font-extrabold text-sm text-gray-800">Lê Khánh Linh</h4><p class="text-xs text-pinky-500 font-semibold">Đã mua: Má Hồng Kem</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TRANG 4: TRANG LIÊN HỆ ========== -->
+            <section id="view-contact" class="page-view hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-6">
+                    <span class="inline-block bg-pinky-100 text-pinky-600 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">💌 KẾT NỐI VỚI CHÚNG MÌNH</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-gray-800">Liên Hệ & Tư Vấn Làm Đẹp</h1>
+                    <p class="text-sm text-gray-500 mt-2">Nàng đang phân vân chưa biết chọn sản phẩm nào hợp với làn da? Đừng ngại nhắn tin cho Pinky Glow nhé!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div>
+                                <h3 class="font-extrabold text-gray-800">Hotline & Zalo Tư Vấn</h3>
+                                <p class="text-pinky-600 font-bold text-lg mt-0.5">0987 654 321</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div>
+                                <h3 class="font-extrabold text-gray-800">Email Hỗ Trợ</h3>
+                                <p class="text-pinky-600 font-bold text-base mt-0.5">contact@pinkyglow.vn</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-pinky-100 shadow-card flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h3 class="font-extrabold text-gray-800">Cửa Hàng Chính</h3>
+                                <p class="text-gray-700 font-bold text-sm mt-0.5">123 Đường Hoa Anh Đào, Phường Hạc Thành, TP. Thanh Hóa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border-2 border-pinky-100 shadow-cute">
+                        <h2 class="text-xl font-extrabold text-gray-800 mb-1">Gửi Lời Nhắn Cho Pinky Glow 🌷</h2>
+                        <p class="text-xs text-gray-500 mb-6">Điền thông tin bên dưới, chuyên viên tư vấn sẽ phản hồi nàng trong vài phút!</p>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Họ và tên <span class="text-pinky-500">*</span></label>
+                                    <input type="text" id="contact-name" required placeholder="Nhập tên của bạn..." class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1.5">SĐT / Email <span class="text-pinky-500">*</span></label>
+                                    <input type="text" id="contact-info" required placeholder="0987654321" class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Nội dung <span class="text-pinky-500">*</span></label>
+                                <textarea id="contact-message" required rows="4" placeholder="Nhập nội dung cần tư vấn..." class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30"></textarea>
+                            </div>
+                            <button type="submit" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-bold text-sm shadow-md cursor-pointer">Gửi Lời Nhắn Ngay</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TRANG 5: TRANG THANH TOÁN & THEO DÕI ĐƠN HÀNG (2 TRANG CON) ========== -->
+            <section id="view-checkout" class="page-view hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <button onclick="navigateTo('products')" class="text-xs font-bold text-pinky-600 hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-arrow-left"></i> Tiếp tục chọn thêm sản phẩm
+                        </button>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800">🛍️ Thanh Toán & Theo Dõi Đơn Hàng</h1>
+                    </div>
+
+                    <!-- Thanh chuyển đổi 2 trang con -->
+                    <div class="inline-flex bg-pinky-100 p-1.5 rounded-2xl border border-pinky-200 self-start md:self-auto">
+                        <button type="button" id="subtab-pay-btn" onclick="switchCheckoutSubTab('pay')" class="px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-white text-pinky-600 shadow-sm cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-wallet"></i> 1. Thanh Toán Đơn Hàng
+                        </button>
+                        <button type="button" id="subtab-track-btn" onclick="switchCheckoutSubTab('track')" class="px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all text-pinky-600 hover:text-pinky-700 cursor-pointer flex items-center gap-2">
+                            <i class="fa-solid fa-truck-fast"></i> 2. Theo Dõi Sản Phẩm
+                            <span id="orders-count-badge" class="bg-pinky-500 text-white text-[10px] px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TRANG CON 1: FORM THANH TOÁN HIỆN TẠI -->
+                <div id="checkout-subview-pay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start fade-in">
+                    <!-- Form thông tin giao hàng & Phương thức thanh toán -->
+                    <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border-2 border-pinky-100 shadow-card space-y-6">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-pinky-600 mb-4 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-pinky-100 text-pinky-600 text-xs flex items-center justify-center">1</span>
+                                Thông Tin Người Nhận Hàng
+                            </h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Tên người nhận <span class="text-red-500">*</span></label>
+                                    <input type="text" id="checkout-name" required placeholder="Nhập họ và tên người nhận..." class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Số điện thoại (Bắt buộc 10 số) <span class="text-red-500">*</span></label>
+                                        <input type="tel" id="checkout-phone" required maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Ví dụ: 0987654321" class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                                        <p id="phone-error-msg" class="hidden text-xs font-bold text-red-500 mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>Số điện thoại phải bao gồm đúng 10 chữ số!</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Email nhận thông báo <span class="text-red-500">*</span></label>
+                                        <input type="email" id="checkout-email" required placeholder="nangtho@gmail.com" class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Địa chỉ nhận hàng chi tiết <span class="text-red-500">*</span></label>
+                                    <textarea id="checkout-address" required rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..." class="w-full px-4 py-3 rounded-2xl border-2 border-pinky-100 focus:border-pinky-400 focus:outline-none text-sm font-semibold bg-pinky-50/30"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-pinky-100">
+
+                        <!-- Hình thức thanh toán -->
+                        <div>
+                            <h2 class="text-lg font-extrabold text-pinky-600 mb-4 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-pinky-100 text-pinky-600 text-xs flex items-center justify-center">2</span>
+                                Chọn Hình Thức Thanh Toán
+                            </h2>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment-method" value="cod" checked onchange="toggleQRSection(false)" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-pinky-100 peer-checked:border-pinky-500 peer-checked:bg-pinky-50/70 transition-all flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-lg shrink-0">
+                                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-extrabold text-sm text-gray-800">Thanh toán khi nhận hàng</p>
+                                            <p class="text-[11px] text-gray-500">Kiểm tra hàng rồi mới trả tiền (COD)</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment-method" value="qr" onchange="toggleQRSection(true)" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-pinky-100 peer-checked:border-pinky-500 peer-checked:bg-pinky-50/70 transition-all flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-pinky-100 text-pinky-600 flex items-center justify-center text-lg shrink-0">
+                                            <i class="fa-solid fa-qrcode"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-extrabold text-sm text-gray-800">Thanh toán qua mã QR</p>
+                                            <p class="text-[11px] text-gray-500">Chuyển khoản nhanh 24/7 (Giả lập)</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Khung hiển thị mã QR giả lập -->
+                            <div id="qr-payment-box" class="hidden mt-4 p-5 rounded-3xl bg-gradient-to-br from-pinky-50 to-white border-2 border-dashed border-pinky-300 fade-in">
+                                <div class="flex flex-col sm:flex-row items-center gap-5">
+                                    <div class="bg-white p-3 rounded-2xl shadow-md border border-pinky-200 shrink-0 text-center">
+                                        <svg class="w-36 h-36 mx-auto text-gray-800" viewBox="0 0 100 100" fill="currentColor">
+                                            <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                            <rect x="12" y="12" width="11" height="11"/>
+                                            <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                            <rect x="77" y="12" width="11" height="11"/>
+                                            <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                            <rect x="12" y="77" width="11" height="11"/>
+                                            <rect x="40" y="10" width="6" height="6"/><rect x="52" y="10" width="6" height="6"/>
+                                            <rect x="40" y="22" width="12" height="6"/><rect x="10" y="40" width="6" height="12"/>
+                                            <rect x="22" y="46" width="12" height="6"/><rect x="42" y="42" width="16" height="16" fill="#ff477e" rx="4"/>
+                                            <rect x="65" y="40" width="6" height="12"/><rect x="80" y="45" width="12" height="6"/>
+                                            <rect x="40" y="65" width="6" height="12"/><rect x="52" y="72" width="12" height="6"/>
+                                            <rect x="70" y="70" width="10" height="10"/><rect x="85" y="80" width="10" height="10"/>
+                                            <rect x="68" y="86" width="12" height="6"/>
+                                        </svg>
+                                        <span class="text-[10px] font-extrabold text-pinky-500 mt-1 block">VIETQR • NAPAS 247</span>
+                                    </div>
+                                    <div class="text-xs sm:text-sm space-y-1.5 text-center sm:text-left">
+                                        <span class="inline-block bg-pinky-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">QUÉT MÃ ĐỂ THANH TOÁN</span>
+                                        <p class="text-gray-600">Ngân hàng: <strong class="text-gray-800">MB Bank (Quân Đội)</strong></p>
+                                        <p class="text-gray-600">Số tài khoản: <strong class="text-pinky-600 text-base">8888 6666 9999</strong></p>
+                                        <p class="text-gray-600">Chủ tài khoản: <strong class="text-gray-800">PINKY GLOW COSMETICS</strong></p>
+                                        <p class="text-gray-600">Số tiền cần chuyển: <strong id="qr-amount-display" class="text-rose-600 text-base">0đ</strong></p>
+                                        <p class="text-gray-600">Nội dung CK: <strong id="qr-memo-display" class="bg-pinky-100 text-pinky-700 px-2 py-0.5 rounded font-mono">PINKYGLOW</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 hover:from-pinky-600 hover:to-pinky-500 text-white font-extrabold text-base shadow-lg hover:shadow-xl transition-all cursor-pointer">
+                            Xác Nhận Đặt Hàng Ngay 💖
+                        </button>
+                    </form>
+
+                    <!-- Cột Tóm tắt đơn hàng (ĐÃ HIỂN THỊ ĐẦY ĐỦ ẢNH, TÊN, GIÁ) -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-3xl border-2 border-pinky-100 shadow-card sticky top-24">
+                        <h2 class="text-lg font-extrabold text-gray-800 mb-4 pb-3 border-b border-pinky-100">Tóm Tắt Đơn Hàng Của Nàng</h2>
+                        <div id="checkout-items-list" class="space-y-3 max-h-72 overflow-y-auto pr-1 mb-4"></div>
+
+                        <div class="space-y-2.5 pt-4 border-t border-pinky-100 text-sm">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tạm tính:</span>
+                                <span id="checkout-subtotal" class="font-bold text-gray-800">0đ</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Phí vận chuyển:</span>
+                                <span id="checkout-shipping" class="font-bold text-emerald-600">Miễn phí</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-3 border-t border-pinky-100 text-base sm:text-lg font-extrabold text-pinky-600">
+                                <span>Tổng thanh toán:</span>
+                                <span id="checkout-total" class="text-xl sm:text-2xl">0đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANG CON 2: THEO DÕI SẢN PHẨM / ĐƠN HÀNG -->
+                <div id="checkout-subview-track" class="hidden space-y-6 fade-in">
+                    <div class="bg-gradient-to-r from-pinky-100 via-pinky-50 to-pinky-100 p-5 rounded-3xl border border-pinky-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-pinky-700">📦 Hành Trình Đơn Hàng Của Nàng</h2>
+                            <p class="text-xs text-pinky-600 font-semibold">Theo dõi chi tiết trạng thái vận chuyển từ lúc xác nhận đến khi giao tận tay nàng nhé!</p>
+                        </div>
+                        <button onclick="switchCheckoutSubTab('pay')" class="px-4 py-2 rounded-2xl bg-pinky-500 hover:bg-pinky-600 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer shrink-0">
+                            + Tạo Đơn Hàng Mới
+                        </button>
+                    </div>
+
+                    <div id="orders-tracking-list" class="space-y-6"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== FOOTER CỐ ĐỊNH TRÊN MỌI TRANG ==================== -->
+        <footer class="bg-gradient-to-b from-pinky-100 to-pinky-200/80 border-t-2 border-pinky-200 text-gray-700 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Cột 1: Thương hiệu & Mạng xã hội -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-pinky-500 text-white flex items-center justify-center text-xl shadow-sm">
+                                <i class="fa-solid fa-wand-sparkles"></i>
+                            </div>
+                            <span class="text-2xl font-extrabold text-pinky-700">Pinky Glow</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            Cửa hàng mỹ phẩm chính hãng phong cách ngọt ngào dành cho phái đẹp. Nâng niu làn da bạn bằng những sản phẩm an toàn, chất lượng nhất.
+                        </p>
+                        <div class="flex items-center gap-3 pt-1">
+                            <a href="javascript:void(0)" onclick="showToast('Đang mở Facebook Pinky Glow 💕')" class="w-9 h-9 rounded-full bg-white text-pinky-600 hover:bg-pinky-500 hover:text-white flex items-center justify-center shadow-sm transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="javascript:void(0)" onclick="showToast('Đang mở Instagram Pinky Glow 📸')" class="w-9 h-9 rounded-full bg-white text-pinky-600 hover:bg-pinky-500 hover:text-white flex items-center justify-center shadow-sm transition-all"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="javascript:void(0)" onclick="showToast('Đang mở TikTok Pinky Glow 🎵')" class="w-9 h-9 rounded-full bg-white text-pinky-600 hover:bg-pinky-500 hover:text-white flex items-center justify-center shadow-sm transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="javascript:void(0)" onclick="showToast('Đang mở Shopee Mall Pinky Glow 🛍️')" class="w-9 h-9 rounded-full bg-white text-pinky-600 hover:bg-pinky-500 hover:text-white flex items-center justify-center shadow-sm transition-all"><i class="fa-solid fa-bag-shopping"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Cột 2: Thông tin liên hệ -->
+                    <div class="space-y-3">
+                        <h3 class="text-base font-extrabold text-pinky-700 uppercase tracking-wide">Thông Tin Liên Hệ</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-phone text-pinky-500 mt-1"></i>
+                                <span><strong>Hotline:</strong> 0987 654 321</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-location-dot text-pinky-500 mt-1"></i>
+                                <span><strong>Địa chỉ:</strong> 123 Đường Hoa Anh Đào, Phường Hạc Thành, TP. Thanh Hóa</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-envelope text-pinky-500 mt-1"></i>
+                                <span><strong>Gmail:</strong> contact@pinkyglow.vn</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-clock text-pinky-500 mt-1"></i>
+                                <span><strong>Giờ mở cửa:</strong> 08:00 - 22:00 hàng ngày</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 3: Chính sách & Hỗ trợ -->
+                    <div class="space-y-3">
+                        <h3 class="text-base font-extrabold text-pinky-700 uppercase tracking-wide">Chính Sách Hỗ Trợ</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-700 font-semibold">
+                            <li><a href="javascript:void(0)" onclick="navigateTo('about')" class="hover:text-pinky-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-pinky-400"></i> Về thương hiệu Pinky Glow</a></li>
+                            <li><a href="javascript:void(0)" onclick="showToast('Chính sách đổi trả miễn phí trong 7 ngày!')" class="hover:text-pinky-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-pinky-400"></i> Chính sách đổi trả 7 ngày</a></li>
+                            <li><a href="javascript:void(0)" onclick="showToast('Freeship toàn quốc cho đơn hàng từ 299.000đ!')" class="hover:text-pinky-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-pinky-400"></i> Hướng dẫn mua hàng & Giao nhận</a></li>
+                            <li><a href="javascript:void(0)" onclick="showToast('Cam kết bảo mật tuyệt đối thông tin khách hàng!')" class="hover:text-pinky-600 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-angle-right text-pinky-400"></i> Bảo mật thông tin khách hàng</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 4: Bản đồ được ghim bên cạnh -->
+                    <div class="space-y-3">
+                        <h3 class="text-base font-extrabold text-pinky-700 uppercase tracking-wide">Bản Đồ Cửa Hàng</h3>
+                        <div class="rounded-2xl overflow-hidden border-2 border-white shadow-md h-40 relative bg-pinky-50">
+                            <iframe 
+                                title="Bản đồ Pinky Glow Cosmetics"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=105.7650%2C19.7980%2C105.7880%2C19.8140&amp;layer=mapnik&amp;marker=19.8065%2C105.7765" 
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <div class="absolute bottom-1.5 left-1.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-pinky-600 shadow">
+                                📍 Pinky Glow - TP. Thanh Hóa
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-pinky-200/80 text-center text-xs font-bold text-pinky-700">
+                    © 2026 Pinky Glow Cosmetics. Thiết kế với tất cả sự ngọt ngào dành cho phái đẹp 🌸
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== 3. MODAL CHI TIẾT SẢN PHẨM (QUICK-VIEW MODAL) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border-2 border-pinky-200 overflow-hidden relative pop-in max-h-[92vh] flex flex-col">
+            <!-- Nút đóng góc phải -->
+            <button onclick="closeProductModal()" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-pinky-100 hover:bg-pinky-500 text-pinky-600 hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer shadow-sm">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 overflow-y-auto">
+                <!-- BÊN TRÁI: Hình ảnh sản phẩm -->
+                <div class="md:col-span-5 bg-pinky-50 p-6 flex flex-col items-center justify-center relative">
+                    <span id="modal-badge" class="absolute top-4 left-4 bg-pinky-500 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm"></span>
+                    <img id="modal-img" src="" alt="Sản phẩm" class="w-full max-w-[280px] aspect-square object-cover rounded-3xl shadow-cute border-4 border-white">
+                    <p id="modal-brand-tag" class="mt-4 text-xs font-extrabold text-pinky-500 bg-white px-3.5 py-1 rounded-full border border-pinky-100"></p>
+                </div>
+
+                <!-- BÊN PHẢI: Chia làm 2 nửa rõ rệt (Nửa trên thông số mô tả, Nửa dưới giá + tồn kho + nút mua) -->
+                <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between divide-y divide-pinky-100">
+                    
+                    <!-- NỬA TRÊN BÊN PHẢI: Tên, đánh giá, thông số & mô tả chi tiết -->
+                    <div class="pb-4 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="modal-category" class="text-[11px] font-extrabold uppercase tracking-wider bg-pinky-100 text-pinky-600 px-2.5 py-0.5 rounded-full"></span>
+                            <span class="text-xs text-amber-400 font-bold"><i class="fa-solid fa-star"></i> 4.9 (128 đánh giá)</span>
+                        </div>
+                        <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-gray-800 pr-8"></h2>
+                        
+                        <!-- Bảng thông số chi tiết -->
+                        <div class="bg-pinky-50/70 rounded-2xl p-3 text-xs space-y-1.5 border border-pinky-100">
+                            <div class="flex justify-between"><span class="text-gray-500 font-semibold">Xuất xứ:</span><strong id="modal-origin" class="text-gray-800"></strong></div>
+                            <div class="flex justify-between"><span class="text-gray-500 font-semibold">Dung tích / Trọng lượng:</span><strong id="modal-volume" class="text-gray-800"></strong></div>
+                            <div class="flex justify-between"><span class="text-gray-500 font-semibold">Thành phần chính:</span><strong id="modal-ingredients" class="text-gray-800 text-right max-w-[60%]"></strong></div>
+                            <div class="flex justify-between"><span class="text-gray-500 font-semibold">Loại da phù hợp:</span><strong id="modal-skintype" class="text-pinky-600"></strong></div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-extrabold text-gray-700 uppercase mb-1">Mô tả công dụng:</h4>
+                            <p id="modal-desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- NỬA DƯỚI BÊN PHẢI: Giá, số lượng tồn kho, bộ chọn số lượng & 2 nút hành động -->
+                    <div class="pt-4 space-y-4">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <div class="flex items-baseline gap-2.5">
+                                <span id="modal-price" class="text-2xl sm:text-3xl font-extrabold text-pinky-600"></span>
+                                <span id="modal-old-price" class="text-sm text-gray-400 line-through font-semibold"></span>
+                            </div>
+                            <div id="modal-stock-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                <!-- Còn lại: X sản phẩm -->
+                            </div>
+                        </div>
+
+                        <!-- Bộ chọn số lượng -->
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-gray-700">Số lượng:</span>
+                            <div class="inline-flex items-center bg-pinky-50 rounded-2xl border-2 border-pinky-200 p-1">
+                                <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-xl bg-white text-pinky-600 font-extrabold hover:bg-pinky-100 transition-colors cursor-pointer">-</button>
+                                <input type="number" id="modal-qty-input" value="1" min="1" onchange="validateModalQtyInput()" class="w-12 text-center bg-transparent font-extrabold text-gray-800 text-sm focus:outline-none">
+                                <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-xl bg-white text-pinky-600 font-extrabold hover:bg-pinky-100 transition-colors cursor-pointer">+</button>
+                            </div>
+                            <span id="modal-stock-warning" class="text-xs font-bold text-rose-500 hidden">Đã đạt tối đa tồn kho!</span>
+                        </div>
+
+                        <!-- 2 Nút: Thêm vào giỏ hàng & Mua ngay -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <button id="modal-add-cart-btn" onclick="addCurrentModalProductToCart(false)" class="py-3 px-4 rounded-2xl border-2 border-pinky-500 bg-pinky-50 hover:bg-pinky-100 text-pinky-600 font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ hàng
+                            </button>
+                            <button id="modal-buy-now-btn" onclick="addCurrentModalProductToCart(true)" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 hover:from-pinky-600 hover:to-pinky-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer">
+                                <i class="fa-solid fa-bolt"></i> Mua ngay
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. NGĂN KÉO GIỎ HÀNG (CART DRAWER) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between fade-in">
+            <!-- Header Giỏ hàng -->
+            <div class="p-5 bg-gradient-to-r from-pinky-500 to-pinky-400 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-basket-shopping text-xl"></i>
+                    <h2 class="text-lg font-extrabold">Giỏ Hàng Xinh Xắn</h2>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Danh sách sản phẩm trong giỏ -->
+            <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-3.5 bg-pinky-cream">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Footer Giỏ hàng -->
+            <div class="p-5 bg-white border-t-2 border-pinky-100 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-gray-600">Tổng tiền tạm tính:</span>
+                    <span id="cart-drawer-total" class="text-xl font-extrabold text-pinky-600">0đ</span>
+                </div>
+                <button id="cart-checkout-btn" onclick="proceedToCheckout()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 hover:from-pinky-600 hover:to-pinky-500 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                    Tiến Hành Thanh Toán <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. MODAL ĐẶT HÀNG THÀNH CÔNG ==================== -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl p-7 text-center shadow-2xl border-2 border-pinky-200 pop-in">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center text-4xl mb-4 animate-bounce">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-gray-800 mb-2">Đặt Hàng Thành Công! 🎉</h2>
+            <p class="text-sm text-gray-600 mb-4">Cảm ơn nàng đã tin yêu <strong>Pinky Glow Cosmetics</strong>. Đơn hàng của nàng đang được gói thật xinh để gửi đi nhé!</p>
+            <div class="bg-pinky-50 rounded-2xl p-4 mb-6 border border-pinky-100 text-xs space-y-1.5">
+                <p class="text-gray-500">Mã đơn hàng của nàng:</p>
+                <p id="success-order-code" class="text-lg font-extrabold text-pinky-600 tracking-wider">#PG88291</p>
+                <p id="success-order-info" class="text-gray-600 font-semibold pt-1"></p>
+            </div>
+            <button onclick="closeOrderSuccessModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer">
+                Xem Tiến Độ Đơn Hàng Ngay 📦
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC HOÀN CHỈNH ==================== -->
+    <script>
+        // 1. DỮ LIỆU BANNER SLIDESHOW TRANG CHỦ
+        const SLIDES = [
+            {
+                badge: "🌸 BỘ SƯU TẬP MÙA XUÂN 2026",
+                title: "Ngọt Ngào Sắc Hồng Pastel",
+                subtitle: "Khám phá dòng son kem lì & phấn má hồng đào giúp nàng rạng rỡ chuẩn nàng thơ Hàn Quốc.",
+                cta: "Mua Sắm Ngay",
+                bgGradient: "from-pinky-400/90 via-pinky-300/80 to-transparent",
+                image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                badge: "✨ CHĂM SÓC DA CHUYÊN SÂU",
+                title: "Làn Da Căng Bóng Hoa Anh Đào",
+                subtitle: "Tinh chất dưỡng trắng & cấp ẩm lành tính chiết xuất thiên nhiên, giảm ngay 30% hôm nay!",
+                cta: "Săn Deal Hot",
+                bgGradient: "from-rose-500/85 via-pinky-400/75 to-transparent",
+                image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1400&q=80"
+            },
+            {
+                badge: "🎀 ƯU ĐÃI ĐỘC QUYỀN THÀNH VIÊN",
+                title: "Freeship Toàn Quốc Đơn Từ 299K",
+                subtitle: "Tặng kèm túi mỹ phẩm màu hồng pastel và sample dùng thử cho mọi đơn hàng trong tuần này.",
+                cta: "Khám Phá Bộ Sưu Tập",
+                bgGradient: "from-pinky-600/85 via-pinky-400/75 to-transparent",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=80"
+            }
+        ];
+
+        // 2. DỮ LIỆU SẢN PHẨM MỸ PHẨM (ĐẦY ĐỦ DANH MỤC, GIÁ, TỒN KHO, THÔNG SỐ)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: "Son Kem Lì Pinky Velvet Lip Tint #01 Dâu Sữa",
+                category: "Son môi",
+                brand: "Pinky Glow Korea",
+                price: 185000,
+                oldPrice: 240000,
+                stock: 18,
+                isBestSeller: true,
+                isSale: true,
+                origin: "Hàn Quốc",
+                volume: "4.5g",
+                ingredients: "Vitamin E, Dầu hạt Jojoba, Chiết xuất dâu tây",
+                skinType: "Mọi loại môi, kể cả môi khô",
+                image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80",
+                description: "Chất son kem nhung mịn như bơ, lướt nhẹ trên môi tạo hiệu ứng mờ lì tự nhiên mà không gây khô hay lộ vân môi. Sắc hồng dâu sữa ngọt ngào giúp gương mặt bừng sáng tức thì."
+            },
+            {
+                id: 2,
+                name: "Serum Hoa Anh Đào Cấp Ẩm & Sáng Da Sakura Glow",
+                category: "Chăm sóc da",
+                brand: "Sakura Lab",
+                price: 340000,
+                oldPrice: 450000,
+                stock: 12,
+                isBestSeller: true,
+                isSale: true,
+                origin: "Nhật Bản",
+                volume: "30ml",
+                ingredients: "Chiết xuất hoa anh đào Yoshino, Niacinamide 5%, HA",
+                skinType: "Da khô, da thiếu nước, da xỉn màu",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
+                description: "Tinh chất dưỡng da cô đặc với kết cấu thấm nhanh không bết rít, hỗ trợ làm mờ thâm sạm, cấp nước đa tầng giúp da căng mọng hồng hào rạng rỡ sau 14 ngày."
+            },
+            {
+                id: 3,
+                name: "Phấn Má Hồng Kem Peach Blush Mịn Màng",
+                category: "Trang điểm mặt",
+                brand: "Pinky Glow Korea",
+                price: 165000,
+                oldPrice: null,
+                stock: 25,
+                isBestSeller: true,
+                isSale: false,
+                origin: "Hàn Quốc",
+                volume: "12g",
+                ingredients: "Bơ hạt mỡ, Squalane thực vật, Bột ngọc trai mịn",
+                skinType: "Mọi loại da",
+                image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=700&q=80",
+                description: "Phấn má dạng kem mềm mại dễ tán bằng đầu ngón tay hoặc mút trang điểm, tạo hiệu ứng đôi má ửng hồng đào tự nhiên, bền màu suốt 8 tiếng."
+            },
+            {
+                id: 4,
+                name: "Nước Hoa Nữ Sweet Berry & Vanilla Eau De Parfum",
+                category: "Nước hoa & Xịt thơm",
+                brand: "L'Amour Paris",
+                price: 580000,
+                oldPrice: 720000,
+                stock: 8,
+                isBestSeller: true,
+                isSale: true,
+                origin: "Pháp",
+                volume: "50ml",
+                ingredients: "Tinh dầu phúc bồn tử, Hoa mẫu đơn hồng, Vani Madagascar",
+                skinType: "Phù hợp sử dụng hàng ngày & hẹn hò",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80",
+                description: "Hương thơm ngọt ngào, nữ tính và đầy cuốn hút mở đầu bằng nốt hương quả mọng tươi mát, hòa quyện cùng hoa mẫu đơn dịu dàng và dư vị vani ấm áp."
+            },
+            {
+                id: 5,
+                name: "Son Dưỡng Bóng Môi Mật Ong & Hoa Hồng",
+                category: "Son môi",
+                brand: "Honey Glow",
+                price: 135000,
+                oldPrice: 170000,
+                stock: 30,
+                isBestSeller: false,
+                isSale: true,
+                origin: "Hàn Quốc",
+                volume: "10ml",
+                ingredients: "Mật ong rừng, Tinh dầu hoa hồng Damask, Collagen",
+                skinType: "Môi khô nứt nẻ, thâm sạm",
+                image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=80",
+                description: "Cấp ẩm sâu và phục hồi đôi môi căng mọng như kẹo thạch, có ánh hồng nhẹ tự nhiên dùng làm son lót hoặc son bóng phủ đều siêu xinh."
+            },
+            {
+                id: 6,
+                name: "Kem Dưỡng Ẩm Phục Hồi Rau Má Pink Cica Cream",
+                category: "Chăm sóc da",
+                brand: "Pure Skin",
+                price: 295000,
+                oldPrice: null,
+                stock: 15,
+                isBestSeller: false,
+                isSale: false,
+                origin: "Hàn Quốc",
+                volume: "50ml",
+                ingredients: "Chiết xuất rau má Centella, Panthenol B5, Ceramide",
+                skinType: "Da nhạy cảm, da mụn, da đang treatment",
+                image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80",
+                description: "Làm dịu nhanh tình trạng mẩn đỏ, kích ứng, củng cố hàng rào bảo vệ da khỏe mạnh với chất kem hồng nhạt tự nhiên từ Vitamin B12."
+            },
+            {
+                id: 7,
+                name: "Phấn Nước Cushion Che Phủ Căng Bóng Baby Skin",
+                category: "Trang điểm mặt",
+                brand: "Pinky Glow Korea",
+                price: 420000,
+                oldPrice: 490000,
+                stock: 10,
+                isBestSeller: false,
+                isSale: true,
+                origin: "Hàn Quốc",
+                volume: "15g x 2 (Kèm lõi refill)",
+                ingredients: "Chiết xuất ngọc trai, Chống nắng SPF50+ PA+++",
+                skinType: "Da thường, da hỗn hợp, da khô",
+                image: "https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=700&q=80",
+                description: "Hộp phấn thiết kế vỏ hồng tráng gương sang chảnh, giúp che phủ khuyết điểm hoàn hảo nhưng vẫn giữ được độ mỏng nhẹ, căng bóng tự nhiên suốt cả ngày."
+            },
+            {
+                id: 8,
+                name: "Xịt Thơm Toàn Thân Body Mist Kẹo Bông Gòn",
+                category: "Nước hoa & Xịt thơm",
+                brand: "Sweetie Scent",
+                price: 195000,
+                oldPrice: null,
+                stock: 22,
+                isBestSeller: false,
+                isSale: false,
+                origin: "Mỹ",
+                volume: "150ml",
+                ingredients: "Tinh chất lô hội dưỡng ẩm, Hương kẹo bông & đào trắng",
+                skinType: "Mọi loại da cơ thể và tóc",
+                image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80",
+                description: "Làn sương thơm mát nhẹ nhàng mang hương kẹo bông ngọt lịm kết hợp đào trắng thanh khiết, giúp nàng luôn thơm tho dễ thương mọi lúc mọi nơi."
+            }
+        ];
+
+        const CATEGORIES = ["Tất cả", "Son môi", "Chăm sóc da", "Trang điểm mặt", "Nước hoa & Xịt thơm"];
+
+        // Các mốc tiến độ giao hàng chuẩn 4 bước
+        const ORDER_STEPS = [
+            { label: "Xác nhận đơn hàng", icon: "fa-clipboard-check", desc: "Shop đã tiếp nhận đơn hàng" },
+            { label: "Đã đóng gói", icon: "fa-box-open", desc: "Đang gói hộp hồng xinh xắn" },
+            { label: "Đang di chuyển", icon: "fa-truck-fast", desc: "Shipper đang trên đường giao" },
+            { label: "Đã giao hàng", icon: "fa-house-circle-check", desc: "Giao thành công tới nàng" }
+        ];
+
+        // 3. QUẢN LÝ TRẠNG THÁI (STATE)
+        let products = JSON.parse(localStorage.getItem('pg_products')) || DEFAULT_PRODUCTS;
+        let currentUser = JSON.parse(localStorage.getItem('pg_current_user')) || null;
+        let cart = [];
+        let userOrders = [];
+        let selectedCategory = "Tất cả";
+        let activeModalProductId = null;
+        let currentSlideIndex = 0;
+        let slideInterval = null;
+
+        // Lấy khóa lưu trữ riêng cho từng tài khoản
+        function getUserStorageKey(prefix) {
+            const uname = currentUser ? currentUser.username.toLowerCase() : 'guest';
+            return `${prefix}_${uname}`;
+        }
+
+        function loadUserAccountData() {
+            cart = JSON.parse(localStorage.getItem(getUserStorageKey('pg_cart'))) || [];
+            const savedOrders = JSON.parse(localStorage.getItem(getUserStorageKey('pg_orders')));
+            if (savedOrders && Array.isArray(savedOrders)) {
+                userOrders = savedOrders;
+            } else {
+                // Tạo sẵn 1 đơn hàng mẫu đang vận chuyển để người dùng trải nghiệm thanh tiến độ ngay
+                userOrders = [
+                    {
+                        orderCode: "#PG-202688",
+                        createdAt: "01/12/2026 • 14:30",
+                        receiverName: currentUser ? currentUser.username : "Khách yêu",
+                        phone: "0987654321",
+                        address: "123 Đường Hoa Anh Đào, Phường Hạc Thành, TP. Thanh Hóa",
+                        paymentLabel: "Chuyển khoản mã QR",
+                        totalText: "525.000đ",
+                        statusStep: 2, // Đang ở bước 3: Đang di chuyển (index 0..3)
+                        items: [
+                            { name: "Son Kem Lì Pinky Velvet Lip Tint #01 Dâu Sữa", qty: 1, price: 185000, image: DEFAULT_PRODUCTS[0].image },
+                            { name: "Serum Hoa Anh Đào Cấp Ẩm & Sáng Da Sakura Glow", qty: 1, price: 340000, image: DEFAULT_PRODUCTS[1].image }
+                        ]
+                    }
+                ];
+                localStorage.setItem(getUserStorageKey('pg_orders'), JSON.stringify(userOrders));
+            }
+        }
+
+        // Hàm định dạng tiền tệ VNĐ
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // Lưu dữ liệu vào localStorage
+        function saveState() {
+            localStorage.setItem('pg_products', JSON.stringify(products));
+            localStorage.setItem(getUserStorageKey('pg_cart'), JSON.stringify(cart));
+            localStorage.setItem(getUserStorageKey('pg_orders'), JSON.stringify(userOrders));
+        }
+
+        // Hiển thị danh sách tài khoản đã đăng ký trên màn hình đăng nhập
+        function renderSavedAccountsHint() {
+            const users = JSON.parse(localStorage.getItem('pg_users')) || [];
+            const box = document.getElementById('saved-accounts-box');
+            const list = document.getElementById('saved-accounts-list');
+            if (!box || !list) return;
+
+            if (users.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            list.innerHTML = users.slice(-4).map(u => `
+                <button type="button" onclick="fillSavedUsername('${u.username.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full bg-pinky-50 hover:bg-pinky-100 border border-pinky-200 text-pinky-700 text-xs font-bold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-user-check mr-1 text-pinky-500"></i>${u.username}
+                </button>
+            `).join('');
+        }
+
+        function fillSavedUsername(username) {
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-password').focus();
+            showToast(`Đã chọn tài khoản "${username}". Nàng nhập mật khẩu để vào shop nhé! 💕`);
+        }
+
+        // ==================== HỆ THỐNG THÔNG BÁO TOAST ====================
+        function showToast(message, type = 'pink') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-500 text-white' : 'bg-white text-gray-800 border-2 border-pinky-300';
+            const icon = type === 'error' ? '⚠️' : '🌸';
+            
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2.5 pop-in pointer-events-auto max-w-xs sm:max-w-sm`;
+            toast.innerHTML = `<span class="text-base">${icon}</span><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== 1. XỬ LÝ ĐĂNG NHẬP & ĐĂNG KÝ ====================
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('reg-error').classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = "py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-pinky-600 shadow-sm";
+                regBtn.className = "py-2.5 rounded-xl font-bold text-sm transition-all text-pinky-500 hover:text-pinky-600";
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = "py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-pinky-600 shadow-sm";
+                loginBtn.className = "py-2.5 rounded-xl font-bold text-sm transition-all text-pinky-500 hover:text-pinky-600";
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const gender = document.getElementById('reg-gender').value;
+            const dob = document.getElementById('reg-dob').value;
+            const errorBox = document.getElementById('reg-error');
+
+            if (password !== confirmPassword) {
+                errorBox.textContent = "❌ Mật khẩu nhập lại không khớp, nàng kiểm tra lại nhé!";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('pg_users')) || [];
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                errorBox.textContent = "❌ Tên đăng nhập này đã có người sử dụng rồi!";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const newUser = { username, password, gender, dob };
+            users.push(newUser);
+            localStorage.setItem('pg_users', JSON.stringify(users));
+
+            // Xóa form đăng ký, chuyển sang tab Đăng nhập & điền sẵn tên đăng nhập
+            document.getElementById('register-form').reset();
+            renderSavedAccountsHint();
+            switchAuthTab('login');
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-password').focus();
+
+            showToast(`🎉 Đã lưu tài khoản "${username}"! Lần sau nàng chỉ cần đăng nhập là vào được ngay nhé 💖`);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+
+            let users = JSON.parse(localStorage.getItem('pg_users')) || [];
+            const foundUser = users.find(u => u.username === username && u.password === password);
+
+            if (!foundUser) {
+                errorBox.textContent = "❌ Sai tên đăng nhập hoặc mật khẩu rồi nàng ơi!";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            loginSuccess(foundUser);
+            showToast(`Chào mừng ${foundUser.username} quay trở lại! 🌸`);
+        }
+
+        function quickDemoLogin() {
+            const demoUser = {
+                username: "bé_dâu_tây",
+                password: "123",
+                gender: "Nữ",
+                dob: "2003-05-14"
+            };
+            loginSuccess(demoUser);
+            showToast("Đã đăng nhập bằng tài khoản Demo dễ thương! 🎀");
+        }
+
+        function loginSuccess(user) {
+            currentUser = user;
+            localStorage.setItem('pg_current_user', JSON.stringify(user));
+            loadUserAccountData();
+            document.getElementById('auth-gate').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('user-greeting-name').textContent = user.username;
+            initShop();
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('pg_current_user');
+            stopSlideshow();
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('auth-gate').classList.remove('hidden');
+            document.getElementById('login-form').reset();
+            document.getElementById('register-form').reset();
+            renderSavedAccountsHint();
+            showToast("Đã đăng xuất! Thông tin tài khoản của nàng vẫn được lưu giữ an toàn 💕");
+        }
+
+        // ==================== 2. ĐIỀU HƯỚNG TRANG (SPA ROUTING) ====================
+        function navigateTo(pageName) {
+            // Ẩn tất cả các view
+            document.querySelectorAll('.page-view').forEach(view => view.classList.add('hidden'));
+            // Hiển thị view được chọn
+            const targetView = document.getElementById(`view-${pageName}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            // Highlight mục menu đang chọn
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageName) {
+                    btn.classList.add('bg-pinky-500', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-gray-600', 'hover:bg-pinky-50', 'hover:text-pinky-600');
+                } else {
+                    btn.classList.remove('bg-pinky-500', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-gray-600', 'hover:bg-pinky-50', 'hover:text-pinky-600');
+                }
+            });
+
+            if (pageName === 'products') {
+                renderCategoryTabs();
+                applyProductFilters();
+            } else if (pageName === 'checkout') {
+                switchCheckoutSubTab('pay');
+                renderCheckoutSummary();
+                renderOrdersTracking();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // ==================== 3. SLIDESHOW TRANG CHỦ ====================
+        function initSlideshow() {
+            const track = document.getElementById('slider-track');
+            const dotsContainer = document.getElementById('slider-dots');
+
+            track.innerHTML = SLIDES.map((slide, index) => `
+                <div class="slide-item absolute inset-0 transition-opacity duration-700 ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+                    <img src="${slide.image}" alt="${slide.title}" onerror="this.src='https://placehold.co/1400x500/ffc2d4/e01e5a?text=Pinky+Glow+Cosmetics'" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r ${slide.bgGradient} flex items-center">
+                        <div class="px-8 sm:px-16 md:px-20 max-w-2xl text-white space-y-3 sm:space-y-4">
+                            <span class="inline-block bg-white/25 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide border border-white/40">${slide.badge}</span>
+                            <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight drop-shadow-sm">${slide.title}</h2>
+                            <p class="text-xs sm:text-base text-pinky-50 font-semibold leading-relaxed drop-shadow-sm">${slide.subtitle}</p>
+                            <div class="pt-1">
+                                <button onclick="navigateTo('products')" class="px-6 py-2.5 sm:px-7 sm:py-3 rounded-2xl bg-white text-pinky-600 hover:bg-pinky-50 font-extrabold text-xs sm:text-sm shadow-lg transition-transform hover:scale-105 cursor-pointer">
+                                    ${slide.cta} <i class="fa-solid fa-sparkles ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            dotsContainer.innerHTML = SLIDES.map((_, index) => `
+                <button onclick="goToSlide(${index})" aria-label="Chuyển tới slide ${index + 1}" class="slide-dot h-2.5 rounded-full transition-all cursor-pointer ${index === 0 ? 'w-7 bg-pinky-600' : 'w-2.5 bg-pinky-300 hover:bg-pinky-400'}"></button>
+            `).join('');
+
+            startSlideshow();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = (index + SLIDES.length) % SLIDES.length;
+            const slides = document.querySelectorAll('.slide-item');
+            const dots = document.querySelectorAll('.slide-dot');
+
+            slides.forEach((el, i) => {
+                if (i === currentSlideIndex) {
+                    el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    el.classList.add('opacity-100', 'z-10');
+                } else {
+                    el.classList.remove('opacity-100', 'z-10');
+                    el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlideIndex) {
+                    dot.className = "slide-dot h-2.5 w-7 rounded-full bg-pinky-600 transition-all cursor-pointer";
+                } else {
+                    dot.className = "slide-dot h-2.5 w-2.5 rounded-full bg-pinky-300 hover:bg-pinky-400 transition-all cursor-pointer";
+                }
+            });
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlideIndex + 1);
+            resetSlideTimer();
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlideIndex - 1);
+            resetSlideTimer();
+        }
+
+        function startSlideshow() {
+            stopSlideshow();
+            slideInterval = setInterval(() => {
+                goToSlide(currentSlideIndex + 1);
+            }, 4000);
+        }
+
+        function stopSlideshow() {
+            if (slideInterval) clearInterval(slideInterval);
+        }
+
+        function resetSlideTimer() {
+            startSlideshow();
+        }
+
+        // ==================== 4. HIỂN THỊ THẺ SẢN PHẨM ====================
+        function createProductCardHTML(product) {
+            const discountPercent = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+            const isOutOfStock = product.stock <= 0;
+
+            return `
+                <div onclick="openProductModal(${product.id})" class="group bg-white rounded-3xl border-2 border-pinky-100 hover:border-pinky-300 shadow-card hover:shadow-cute transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer relative">
+                    <!-- Nhãn góc trên -->
+                    <div class="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
+                        ${product.isBestSeller ? `<span class="bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">🔥 BEST SELLER</span>` : ''}
+                        ${discountPercent > 0 ? `<span class="bg-rose-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">-${discountPercent}%</span>` : ''}
+                    </div>
+
+                    ${isOutOfStock ? `<div class="absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-center justify-center"><span class="bg-gray-800 text-white font-extrabold text-xs px-4 py-2 rounded-full">HẾT HÀNG</span></div>` : ''}
+
+                    <!-- Ảnh sản phẩm -->
+                    <div class="relative aspect-square bg-pinky-50 overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/500x500/ffe3ec/e01e5a?text=Pinky+Glow'" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <div class="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-pinky-600 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-eye mr-1"></i>Xem chi tiết
+                        </div>
+                    </div>
+
+                    <!-- Thông tin sản phẩm -->
+                    <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="text-[11px] font-bold text-pinky-400 uppercase tracking-wider">${product.category}</span>
+                            <h3 class="font-extrabold text-gray-800 text-sm sm:text-base line-clamp-2 mt-0.5 group-hover:text-pinky-600 transition-colors">${product.name}</h3>
+                        </div>
+
+                        <div class="pt-2 border-t border-pinky-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-base sm:text-lg font-extrabold text-pinky-600">${formatCurrency(product.price)}</p>
+                                ${product.oldPrice ? `<p class="text-xs text-gray-400 line-through font-semibold">${formatCurrency(product.oldPrice)}</p>` : `<p class="text-[11px] text-gray-400 font-semibold">Kho còn: ${product.stock}</p>`}
+                            </div>
+                            <button type="button" class="w-10 h-10 rounded-2xl bg-pinky-100 group-hover:bg-pinky-500 text-pinky-600 group-hover:text-white flex items-center justify-center transition-colors shadow-sm">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeSections() {
+            const bestSellers = products.filter(p => p.isBestSeller);
+            const saleProducts = products.filter(p => p.isSale);
+
+            document.getElementById('home-bestseller-grid').innerHTML = bestSellers.map(createProductCardHTML).join('');
+            document.getElementById('home-sale-grid').innerHTML = saleProducts.map(createProductCardHTML).join('');
+        }
+
+        // ==================== 5. TRANG SẢN PHẨM: TÌM KIẾM & PHÂN LOẠI ====================
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${isActive ? 'bg-pinky-500 text-white shadow-md scale-105' : 'bg-white text-gray-600 border border-pinky-100 hover:border-pinky-300 hover:text-pinky-600'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryTabs();
+            applyProductFilters();
+        }
+
+        function applyProductFilters() {
+            const keyword = document.getElementById('product-search-input').value.trim().toLowerCase();
+            const priceRange = document.getElementById('price-range-filter').value;
+            const sortOrder = document.getElementById('price-sort-filter').value;
+
+            let filtered = products.filter(p => {
+                // 1. Lọc đúng phân loại danh mục (không để lẫn lộn)
+                const matchCat = selectedCategory === "Tất cả" || p.category === selectedCategory;
+                // 2. Lọc theo từ khóa tìm kiếm
+                const matchKeyword = p.name.toLowerCase().includes(keyword) || p.category.toLowerCase().includes(keyword);
+                // 3. Lọc theo khoảng giá
+                let matchPrice = true;
+                if (priceRange === 'under200') matchPrice = p.price < 200000;
+                else if (priceRange === '200to500') matchPrice = p.price >= 200000 && p.price <= 500000;
+                else if (priceRange === 'over500') matchPrice = p.price > 500000;
+
+                return matchCat && matchKeyword && matchPrice;
+            });
+
+            // 4. Sắp xếp giá
+            if (sortOrder === 'asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOrder === 'desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            const grid = document.getElementById('all-products-grid');
+            const emptyState = document.getElementById('no-products-found');
+            const countLabel = document.getElementById('product-count-label');
+
+            countLabel.textContent = `Hiển thị ${filtered.length} sản phẩm ${selectedCategory !== 'Tất cả' ? `trong mục "${selectedCategory}"` : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(createProductCardHTML).join('');
+            }
+        }
+
+        function resetProductFilters() {
+            selectedCategory = "Tất cả";
+            document.getElementById('product-search-input').value = '';
+            document.getElementById('price-range-filter').value = 'all';
+            document.getElementById('price-sort-filter').value = 'default';
+            renderCategoryTabs();
+            applyProductFilters();
+        }
+
+        // ==================== 6. CỬA SỔ CHI TIẾT SẢN PHẨM (MODAL) ====================
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            activeModalProductId = product.id;
+
+            // Nửa trái: Ảnh & Nhãn
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-brand-tag').textContent = `Thương hiệu: ${product.brand}`;
+            const badge = document.getElementById('modal-badge');
+            if (product.isBestSeller) {
+                badge.textContent = "🔥 BEST SELLER";
+                badge.classList.remove('hidden');
+            } else if (product.isSale) {
+                badge.textContent = "⚡ ĐANG GIẢM GIÁ";
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Nửa trên bên phải: Thông số & Mô tả chi tiết
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-origin').textContent = product.origin;
+            document.getElementById('modal-volume').textContent = product.volume;
+            document.getElementById('modal-ingredients').textContent = product.ingredients;
+            document.getElementById('modal-skintype').textContent = product.skinType;
+            document.getElementById('modal-desc').textContent = product.description;
+
+            // Nửa dưới bên phải: Giá & Tồn kho
+            document.getElementById('modal-price').textContent = formatCurrency(product.price);
+            const oldPriceEl = document.getElementById('modal-old-price');
+            if (product.oldPrice) {
+                oldPriceEl.textContent = formatCurrency(product.oldPrice);
+                oldPriceEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+            }
+
+            const stockBadge = document.getElementById('modal-stock-badge');
+            const qtyInput = document.getElementById('modal-qty-input');
+            const addBtn = document.getElementById('modal-add-cart-btn');
+            const buyBtn = document.getElementById('modal-buy-now-btn');
+            document.getElementById('modal-stock-warning').classList.add('hidden');
+
+            if (product.stock > 0) {
+                stockBadge.textContent = `Còn lại: ${product.stock} sản phẩm`;
+                stockBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200";
+                qtyInput.value = 1;
+                qtyInput.max = product.stock;
+                qtyInput.disabled = false;
+                addBtn.disabled = false;
+                buyBtn.disabled = false;
+                addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                buyBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                stockBadge.textContent = "Tạm hết hàng";
+                stockBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-red-50 text-red-600 border border-red-200";
+                qtyInput.value = 0;
+                qtyInput.disabled = true;
+                addBtn.disabled = true;
+                buyBtn.disabled = true;
+                addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                buyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalProductId = null;
+        }
+
+        function changeModalQty(delta) {
+            const product = products.find(p => p.id === activeModalProductId);
+            if (!product || product.stock <= 0) return;
+
+            const input = document.getElementById('modal-qty-input');
+            const warning = document.getElementById('modal-stock-warning');
+            let currentVal = parseInt(input.value) || 1;
+            let nextVal = currentVal + delta;
+
+            if (nextVal < 1) {
+                nextVal = 1;
+                warning.classList.add('hidden');
+            } else if (nextVal > product.stock) {
+                nextVal = product.stock;
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+
+            input.value = nextVal;
+        }
+
+        function validateModalQtyInput() {
+            const product = products.find(p => p.id === activeModalProductId);
+            if (!product || product.stock <= 0) return;
+
+            const input = document.getElementById('modal-qty-input');
+            const warning = document.getElementById('modal-stock-warning');
+            let val = parseInt(input.value) || 1;
+
+            if (val < 1) {
+                val = 1;
+                warning.classList.add('hidden');
+            } else if (val > product.stock) {
+                val = product.stock;
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+            input.value = val;
+        }
+
+        function addCurrentModalProductToCart(isBuyNow) {
+            const product = products.find(p => p.id === activeModalProductId);
+            if (!product || product.stock <= 0) return;
+
+            const requestedQty = parseInt(document.getElementById('modal-qty-input').value) || 1;
+            const existingItem = cart.find(item => item.productId === product.id);
+            const currentInCart = existingItem ? existingItem.qty : 0;
+
+            if (currentInCart + requestedQty > product.stock) {
+                showToast(`Bạn đã có ${currentInCart} sản phẩm trong giỏ. Tổng cộng không thể vượt quá ${product.stock} sản phẩm trong kho!`, 'error');
+                return;
+            }
+
+            if (existingItem) {
+                existingItem.qty += requestedQty;
+            } else {
+                cart.push({ productId: product.id, qty: requestedQty });
+            }
+
+            saveState();
+            updateCartBadge();
+            closeProductModal();
+
+            if (isBuyNow) {
+                navigateTo('checkout');
+            } else {
+                showToast(`Đã thêm ${requestedQty} "${product.name}" vào giỏ hàng! 🛍️`);
+            }
+        }
+
+        // ==================== 7. QUẢN LÝ GIỎ HÀNG ====================
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+        }
+
+        function openCartDrawer() {
+            renderCartDrawer();
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-drawer-total');
+            const checkoutBtn = document.getElementById('cart-checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="text-5xl mb-3">🛒</div>
+                        <h3 class="font-extrabold text-gray-700">Giỏ hàng đang trống trơn nè!</h3>
+                        <p class="text-xs text-gray-500 mt-1 mb-4">Nàng hãy chọn thêm vài món mỹ phẩm xinh xắn nhé.</p>
+                        <button onclick="closeCartDrawer(); navigateTo('products')" class="px-5 py-2.5 rounded-2xl bg-pinky-500 text-white text-xs font-bold cursor-pointer">
+                            Đi Dạo Cửa Hàng Ngay
+                        </button>
+                    </div>
+                `;
+                totalEl.textContent = '0đ';
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            let totalAmount = 0;
+            container.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (!product) return '';
+                const itemSubtotal = product.price * item.qty;
+                totalAmount += itemSubtotal;
+
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-pinky-100 shadow-sm flex items-center gap-3">
+                        <img src="${product.image}" alt="${product.name}" class="w-16 h-16 rounded-xl object-cover border border-pinky-100 shrink-0">
+                        <div class="flex-grow min-w-0">
+                            <h4 class="font-extrabold text-xs text-gray-800 line-clamp-2">${product.name}</h4>
+                            <p class="text-pinky-600 font-extrabold text-sm mt-0.5">${formatCurrency(product.price)}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center bg-pinky-50 rounded-xl border border-pinky-200 px-1">
+                                    <button onclick="updateCartItemQty(${product.id}, -1)" class="w-6 h-6 text-pinky-600 font-extrabold text-xs cursor-pointer">-</button>
+                                    <span class="px-2 text-xs font-extrabold text-gray-800">${item.qty}</span>
+                                    <button onclick="updateCartItemQty(${product.id}, 1)" class="w-6 h-6 text-pinky-600 font-extrabold text-xs cursor-pointer">+</button>
+                                </div>
+                                <button onclick="removeCartItem(${product.id})" class="text-xs text-gray-400 hover:text-red-500 cursor-pointer" title="Xóa khỏi giỏ">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatCurrency(totalAmount);
+        }
+
+        function updateCartItemQty(productId, delta) {
+            const product = products.find(p => p.id === productId);
+            const itemIndex = cart.findIndex(i => i.productId === productId);
+            if (!product || itemIndex === -1) return;
+
+            const newQty = cart[itemIndex].qty + delta;
+            if (newQty <= 0) {
+                cart.splice(itemIndex, 1);
+            } else if (newQty > product.stock) {
+                showToast(`Kho chỉ còn tối đa ${product.stock} sản phẩm này thôi nàng ơi!`, 'error');
+                return;
+            } else {
+                cart[itemIndex].qty = newQty;
+            }
+
+            saveState();
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function removeCartItem(productId) {
+            cart = cart.filter(i => i.productId !== productId);
+            saveState();
+            updateCartBadge();
+            renderCartDrawer();
+            showToast("Đã xóa sản phẩm khỏi giỏ hàng");
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+            closeCartDrawer();
+            navigateTo('checkout');
+            switchCheckoutSubTab('pay');
+        }
+
+        // ==================== 8. TRANG THANH TOÁN (2 TRANG CON) & THEO DÕI ĐƠN HÀNG ====================
+        function switchCheckoutSubTab(tab) {
+            const payView = document.getElementById('checkout-subview-pay');
+            const trackView = document.getElementById('checkout-subview-track');
+            const payBtn = document.getElementById('subtab-pay-btn');
+            const trackBtn = document.getElementById('subtab-track-btn');
+
+            if (tab === 'pay') {
+                payView.classList.remove('hidden');
+                trackView.classList.add('hidden');
+                payBtn.className = "px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-white text-pinky-600 shadow-sm cursor-pointer flex items-center gap-2";
+                trackBtn.className = "px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all text-pinky-600 hover:text-pinky-700 cursor-pointer flex items-center gap-2";
+                renderCheckoutSummary();
+            } else {
+                payView.classList.add('hidden');
+                trackView.classList.remove('hidden');
+                trackBtn.className = "px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-white text-pinky-600 shadow-sm cursor-pointer flex items-center gap-2";
+                payBtn.className = "px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all text-pinky-600 hover:text-pinky-700 cursor-pointer flex items-center gap-2";
+                renderOrdersTracking();
+            }
+        }
+
+        function renderOrdersTracking() {
+            const container = document.getElementById('orders-tracking-list');
+            const badge = document.getElementById('orders-count-badge');
+            if (badge) badge.textContent = userOrders.length;
+            if (!container) return;
+
+            if (userOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-12 text-center border-2 border-pinky-100 shadow-card">
+                        <div class="text-5xl mb-3">📦</div>
+                        <h3 class="text-lg font-extrabold text-gray-800">Nàng chưa có đơn hàng nào đang theo dõi</h3>
+                        <p class="text-xs text-gray-500 mt-1 mb-5">Hãy đặt ngay một món mỹ phẩm xinh xắn để theo dõi hành trình giao hàng nhé!</p>
+                        <button onclick="switchCheckoutSubTab('pay')" class="px-6 py-2.5 rounded-2xl bg-pinky-500 text-white font-bold text-xs cursor-pointer">
+                            Quay lại Thanh toán
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = userOrders.map((order, orderIdx) => {
+                const progressPercent = Math.round((order.statusStep / (ORDER_STEPS.length - 1)) * 100);
+                const isDelivered = order.statusStep >= ORDER_STEPS.length - 1;
+
+                const stepsHTML = ORDER_STEPS.map((step, idx) => {
+                    const isCompleted = idx <= order.statusStep;
+                    const isCurrent = idx === order.statusStep;
+
+                    return `
+                        <div class="flex flex-col items-center text-center relative z-10 w-1/4 px-1">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border-4 transition-all duration-300 ${isCompleted ? 'bg-pinky-500 border-pinky-200 text-white shadow-md' : 'bg-white border-gray-200 text-gray-400'} ${isCurrent ? 'ring-4 ring-pinky-200 scale-110' : ''}">
+                                <i class="fa-solid ${step.icon}"></i>
+                            </div>
+                            <p class="mt-2 text-[11px] sm:text-xs font-extrabold ${isCompleted ? 'text-pinky-700' : 'text-gray-400'}">${step.label}</p>
+                            <p class="hidden sm:block text-[10px] text-gray-500 mt-0.5">${step.desc}</p>
+                        </div>
+                    `;
+                }).join('');
+
+                const itemsHTML = order.items.map(item => `
+                    <div class="flex items-center justify-between gap-3 bg-pinky-50/60 p-2.5 rounded-2xl border border-pinky-100">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/100x100/ffe3ec/e01e5a?text=PG'" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-gray-800 truncate">${item.name}</p>
+                                <p class="text-[11px] text-gray-500 font-semibold">Số lượng: <strong class="text-pinky-600">${item.qty}</strong></p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-extrabold text-gray-800 shrink-0">${formatCurrency(item.price * item.qty)}</span>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-pinky-100 shadow-card space-y-6">
+                        <!-- Header đơn hàng -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-pinky-100">
+                            <div>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <span class="text-base sm:text-lg font-extrabold text-pinky-600">${order.orderCode}</span>
+                                    <span class="text-[11px] font-bold px-3 py-0.5 rounded-full ${isDelivered ? 'bg-emerald-100 text-emerald-700' : 'bg-pinky-100 text-pinky-700'}">
+                                        ${ORDER_STEPS[order.statusStep].label}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Đặt lúc: <strong>${order.createdAt}</strong> • Hình thức: <strong>${order.paymentLabel}</strong></p>
+                            </div>
+
+                            <!-- Nút mô phỏng cập nhật tiến độ đơn hàng -->
+                            <div>
+                                ${!isDelivered ? `
+                                    <button onclick="advanceOrderProgress(${orderIdx})" class="px-4 py-2 rounded-2xl bg-pinky-50 hover:bg-pinky-100 text-pinky-600 border border-pinky-300 font-extrabold text-xs transition-all cursor-pointer">
+                                        <i class="fa-solid fa-forward-step mr-1"></i> Mô phỏng bước tiếp theo
+                                    </button>
+                                ` : `
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-600 bg-emerald-50 px-3.5 py-2 rounded-2xl border border-emerald-200">
+                                        <i class="fa-solid fa-circle-check"></i> Hoàn tất giao hàng
+                                    </span>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Thanh tiến độ 4 bước -->
+                        <div class="py-3">
+                            <div class="relative flex items-start justify-between">
+                                <!-- Đường nền xám -->
+                                <div class="absolute top-5 sm:top-6 left-[12.5%] right-[12.5%] h-1.5 bg-gray-200 rounded-full z-0"></div>
+                                <!-- Đường tiến độ màu hồng -->
+                                <div class="absolute top-5 sm:top-6 left-[12.5%] h-1.5 bg-gradient-to-r from-pinky-500 to-pinky-400 rounded-full z-0 transition-all duration-500" style="width: calc(${progressPercent}% * 0.75);"></div>
+                                ${stepsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Danh sách sản phẩm & Thông tin nhận hàng -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-pinky-50">
+                            <div class="lg:col-span-7 space-y-2.5">
+                                <p class="text-xs font-extrabold text-gray-700 uppercase">Sản phẩm trong đơn:</p>
+                                ${itemsHTML}
+                            </div>
+                            <div class="lg:col-span-5 bg-pinky-50/50 rounded-2xl p-4 border border-pinky-100 flex flex-col justify-between space-y-2 text-xs">
+                                <div class="space-y-1.5">
+                                    <p class="font-extrabold text-gray-700 uppercase">Địa chỉ nhận hàng:</p>
+                                    <p class="font-bold text-gray-800">${order.receiverName} (${order.phone})</p>
+                                    <p class="text-gray-600 leading-relaxed">${order.address}</p>
+                                </div>
+                                <div class="pt-3 border-t border-pinky-200/70 flex items-center justify-between">
+                                    <span class="font-bold text-gray-600">Tổng thanh toán:</span>
+                                    <span class="text-base sm:text-lg font-extrabold text-pinky-600">${order.totalText}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function advanceOrderProgress(orderIndex) {
+            if (!userOrders[orderIndex]) return;
+            if (userOrders[orderIndex].statusStep < ORDER_STEPS.length - 1) {
+                userOrders[orderIndex].statusStep += 1;
+                saveState();
+                renderOrdersTracking();
+                const currentStepName = ORDER_STEPS[userOrders[orderIndex].statusStep].label;
+                showToast(`Đơn hàng ${userOrders[orderIndex].orderCode} đã chuyển sang trạng thái: "${currentStepName}" 🚚✨`);
+            }
+        }
+
+        function renderCheckoutSummary() {
+            const listContainer = document.getElementById('checkout-items-list');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const shippingEl = document.getElementById('checkout-shipping');
+            const totalEl = document.getElementById('checkout-total');
+            const qrAmountEl = document.getElementById('qr-amount-display');
+            const qrMemoEl = document.getElementById('qr-memo-display');
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-gray-500 text-center py-6">Chưa có sản phẩm nào trong giỏ hàng. Nàng hãy ghé mục Sản phẩm để chọn món yêu thích nhé! 🌸</p>`;
+                subtotalEl.textContent = '0đ';
+                shippingEl.textContent = '0đ';
+                totalEl.textContent = '0đ';
+                if (qrAmountEl) qrAmountEl.textContent = '0đ';
+                return;
+            }
+
+            let subtotal = 0;
+            listContainer.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (!product) return '';
+                const lineTotal = product.price * item.qty;
+                subtotal += lineTotal;
+
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-pinky-50/50 p-2.5 rounded-2xl border border-pinky-100">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${product.image}" alt="${product.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-gray-800 truncate">${product.name}</p>
+                                <p class="text-[11px] text-gray-500">SL: <strong>${item.qty}</strong> x ${formatCurrency(product.price)}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-extrabold text-pinky-600 shrink-0">${formatCurrency(lineTotal)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const shippingFee = subtotal >= 299000 ? 0 : 25000;
+            const grandTotal = subtotal + shippingFee;
+
+            subtotalEl.textContent = formatCurrency(subtotal);
+            shippingEl.textContent = shippingFee === 0 ? 'Miễn phí (Đơn >= 299K)' : formatCurrency(shippingFee);
+            shippingEl.className = shippingFee === 0 ? 'font-bold text-emerald-600' : 'font-bold text-gray-800';
+            totalEl.textContent = formatCurrency(grandTotal);
+
+            if (qrAmountEl) qrAmountEl.textContent = formatCurrency(grandTotal);
+            if (qrMemoEl && currentUser) qrMemoEl.textContent = `PINKYGLOW ${currentUser.username.toUpperCase()}`;
+        }
+
+        function toggleQRSection(showQR) {
+            const qrBox = document.getElementById('qr-payment-box');
+            if (showQR) {
+                qrBox.classList.remove('hidden');
+            } else {
+                qrBox.classList.add('hidden');
+            }
+        }
+
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast("Giỏ hàng của nàng đang trống, hãy chọn sản phẩm trước khi thanh toán nhé!", 'error');
+                return;
+            }
+
+            const receiverName = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const address = document.getElementById('checkout-address').value.trim();
+            const phoneError = document.getElementById('phone-error-msg');
+
+            // Kiểm tra số điện thoại BẮT BUỘC đúng 10 chữ số
+            if (!/^\d{10}$/.test(phone)) {
+                phoneError.classList.remove('hidden');
+                document.getElementById('checkout-phone').focus();
+                showToast("Số điện thoại bắt buộc phải có đúng 10 chữ số nàng nhé!", 'error');
+                return;
+            } else {
+                phoneError.classList.add('hidden');
+            }
+
+            // Lưu chi tiết sản phẩm trong đơn hàng trước khi xóa giỏ
+            const orderItemsSnapshot = cart.map(item => {
+                const p = products.find(prod => prod.id === item.productId);
+                return {
+                    name: p ? p.name : 'Sản phẩm Pinky Glow',
+                    qty: item.qty,
+                    price: p ? p.price : 0,
+                    image: p ? p.image : ''
+                };
+            });
+
+            // Trừ số lượng tồn kho tương ứng của từng sản phẩm
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.productId);
+                if (product) {
+                    product.stock = Math.max(0, product.stock - item.qty);
+                }
+            });
+
+            const totalText = document.getElementById('checkout-total').textContent;
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+            const paymentLabel = paymentMethod === 'qr' ? 'Chuyển khoản mã QR' : 'Thanh toán khi nhận hàng (COD)';
+            const orderCode = `#PG-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            const now = new Date();
+            const createdAtStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} • ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            // Thêm đơn hàng mới lên đầu danh sách theo dõi
+            userOrders.unshift({
+                orderCode,
+                createdAt: createdAtStr,
+                receiverName,
+                phone,
+                address,
+                paymentLabel,
+                totalText,
+                statusStep: 0,
+                items: orderItemsSnapshot
+            });
+
+            // Xóa giỏ hàng & lưu kho + đơn hàng mới
+            cart = [];
+            saveState();
+            updateCartBadge();
+            renderHomeSections();
+            renderOrdersTracking();
+
+            // Hiển thị modal đặt hàng thành công
+            document.getElementById('success-order-code').textContent = orderCode;
+            document.getElementById('success-order-info').textContent = `Người nhận: ${receiverName} (${phone}) • Tổng tiền: ${totalText} • ${paymentLabel}`;
+            document.getElementById('checkout-form').reset();
+            toggleQRSection(false);
+
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        }
+
+        function closeOrderSuccessModal() {
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+            navigateTo('checkout');
+            switchCheckoutSubTab('track');
+        }
+
+        // ==================== 9. TRANG LIÊN HỆ ====================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            showToast(`Cảm ơn ${name}! Pinky Glow đã nhận được lời nhắn và sẽ liên hệ ngay 💕`);
+            e.target.reset();
+        }
+
+        // ==================== KHỞI TẠO ỨNG DỤNG ====================
+        function initShop() {
+            initSlideshow();
+            renderHomeSections();
+            updateCartBadge();
+            renderOrdersTracking();
+            navigateTo('home');
+        }
+
+        window.onload = function() {
+            renderSavedAccountsHint();
+            if (currentUser) {
+                loadUserAccountData();
+                document.getElementById('auth-gate').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('user-greeting-name').textContent = currentUser.username;
+                initShop();
+            } else {
+                document.getElementById('auth-gate').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('hidden');
+            }
+        };
+    </script>
+</body>
+</html>
